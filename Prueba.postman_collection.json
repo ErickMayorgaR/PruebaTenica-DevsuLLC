@@ -1,0 +1,553 @@
+{
+	"info": {
+		"_postman_id": "72a3bc1f-0e46-4bc5-896f-74f9b6a574f5",
+		"name": "Prueba",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37881601"
+	},
+	"item": [
+		{
+			"name": "MS-Cuentas",
+			"item": [
+				{
+					"name": "Cuentas",
+					"item": [
+						{
+							"name": "GET-Cuentas",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Cuenta-Numero",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas/:id",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Numero-Cuenta",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas/numero/:numeroCuenta",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas",
+										"numero",
+										":numeroCuenta"
+									],
+									"variable": [
+										{
+											"key": "numeroCuenta",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "POST-Cuenta-Ahorro",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"numeroCuenta\": \"1234567890\",\r\n  \"tipoCuenta\": \"Ahorros\",\r\n  \"saldoInicial\": 1000.00,\r\n  \"idCliente\": 1,\r\n  \"estado\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "POST-Cuenta-Corriente",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"numeroCuenta\": \"9876543210\",\r\n  \"tipoCuenta\": \"Corriente\",\r\n  \"saldoInicial\": 5000.00,\r\n  \"idCliente\": 2,\r\n  \"estado\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT-Actualizar-Cuenta",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"numeroCuenta\": \"1234567891\",\r\n  \"tipoCuenta\": \"Corriente\",\r\n  \"saldoInicial\": 1500.00,\r\n  \"idCliente\": 1,\r\n  \"estado\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas/:id",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Cuenta-Cliente",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURLCuentas}}/cuentas/cliente/:idCliente",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"cuentas",
+										"cliente",
+										":idCliente"
+									],
+									"variable": [
+										{
+											"key": "idCliente",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Movimientos",
+					"item": [
+						{
+							"name": "POST-Movimiento-Deposito",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Deposito\",\r\n  \"valor\": 500.00\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "POST-Movimientos-Retiro",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Retiro\",\r\n  \"valor\": 200.00\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Movimiento",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Retiro\",\r\n  \"valor\": 200.00\r\n}"
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos/:id",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Movimientos",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Retiro\",\r\n  \"valor\": 200.00\r\n}"
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GET-Movimiento-Cuenta",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Retiro\",\r\n  \"valor\": 200.00\r\n}"
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos/cuenta/:idCuenta",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos",
+										"cuenta",
+										":idCuenta"
+									],
+									"variable": [
+										{
+											"key": "idCuenta",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT-Actualizar-Movimiento",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idCuenta\": 1,\r\n  \"tipoMovimiento\": \"Deposito\",\r\n  \"valor\": 750.00\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURLCuentas}}/movimientos/:id",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"movimientos",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reportes",
+					"item": [
+						{
+							"name": "GET-Reporte",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURLCuentas}}/reportes?cliente=1&fecha=2025-01-01,2025-12-31",
+									"host": [
+										"{{baseURLCuentas}}"
+									],
+									"path": [
+										"reportes"
+									],
+									"query": [
+										{
+											"key": "cliente",
+											"value": "1"
+										},
+										{
+											"key": "fecha",
+											"value": "2025-01-01,2025-12-31"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "MS-Clientes",
+			"item": [
+				{
+					"name": "POST-Cliente",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nombre\": \"Juan Pérez\",\r\n  \"genero\": \"Masculino\",\r\n  \"edad\": 30,\r\n  \"identificacion\": \"1234567890\",\r\n  \"direccion\": \"Calle Principal #123\",\r\n  \"telefono\": \"555-1234\",\r\n  \"contrasena\": \"password123\",\r\n  \"estado\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURLClientes}}/clientes",
+							"host": [
+								"{{baseURLClientes}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET-Clientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURLClientes}}/clientes",
+							"host": [
+								"{{baseURLClientes}}"
+							],
+							"path": [
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET-Cliente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURLClientes}}/clientes/:id",
+							"host": [
+								"{{baseURLClientes}}"
+							],
+							"path": [
+								"clientes",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT-Actualizar-Cliente",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nombre\": \"Juan Pérez Actualizado\",\r\n  \"genero\": \"Masculino\",\r\n  \"edad\": 31,\r\n  \"identificacion\": \"1234567890\",\r\n  \"direccion\": \"Avenida Reforma #456\",\r\n  \"telefono\": \"555-5678\",\r\n  \"contrasena\": \"newPassword789\",\r\n  \"estado\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURLClientes}}/clientes/:id",
+							"host": [
+								"{{baseURLClientes}}"
+							],
+							"path": [
+								"clientes",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE-Eliminar-Cliente",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURLClientes}}/clientes/:id",
+							"host": [
+								"{{baseURLClientes}}"
+							],
+							"path": [
+								"clientes",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURLCuentas",
+			"value": "http://localhost:8082",
+			"type": "default"
+		},
+		{
+			"key": "baseURLClientes",
+			"value": "http://localhost:8081",
+			"type": "default"
+		}
+	]
+}
